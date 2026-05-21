@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Una landing page moderna y sencilla con un diseño increíble.">
+    <title>NexGen | Soluciones Modernas</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Iconos para las características -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Efectos de fondo -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- Navegación -->
+    <nav>
+        <a href="#" class="logo">NexGen.</a>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#caracteristicas">Características</a>
+            <a href="#precios">Precios</a>
+        </div>
+    </nav>
+
+    <!-- Sección Principal -->
+    <section class="hero" id="inicio">
+        <h1>El futuro del desarrollo <br>es ahora.</h1>
+        <p>Experimenta un diseño fluido, animaciones asombrosas y una estructura moderna. Crea el impacto que tu marca necesita hoy mismo.</p>
+        <a href="#empezar" class="btn-primary">Comenzar Ahora</a>
+    </section>
+
+    <!-- Sección de Características -->
+    <section class="features" id="caracteristicas">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fa-solid fa-rocket"></i>
+            </div>
+            <h3>Rendimiento Óptimo</h3>
+            <p>Nuestra plataforma está optimizada para la velocidad, asegurando que tus usuarios tengan la mejor experiencia posible sin tiempos de espera.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3>Diseño Impactante</h3>
+            <p>Utilizamos las últimas tendencias en UI/UX con Glassmorphism y Dark Mode nativo para sorprender a tus visitantes desde el primer segundo.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>Seguridad Avanzada</h3>
+            <p>Mantén tus datos seguros con nuestra arquitectura de próxima generación diseñada pensando en la privacidad y protección total.</p>
+        </div>
+    </section>
+    
+    <script>
+        // Efecto de aparición al hacer scroll (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            // Añadir un pequeño retraso basado en el índice
+            card.style.animationDelay = `${index * 0.2}s`;
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
